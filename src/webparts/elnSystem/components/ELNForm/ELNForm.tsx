@@ -23,8 +23,8 @@ interface ELNFormProps {
     email?: string;
     department?: string;
   };
-  form?: any; // <-- Accept form instance from parent
-  context: any; // <-- Add context property for SharePoint context
+  form?: any; 
+  context: any; 
 }
 
 const { Option } = Select;
@@ -40,7 +40,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
   const [formInstance] = Form.useForm();
   const form = props.form || formInstance;
   const [departments, setDepartments] = React.useState<string[]>([]);
-  const [departmentData, setDepartmentData] = React.useState<any[]>([]); // Store full department objects
+  const [departmentData, setDepartmentData] = React.useState<any[]>([]);
   const [loadingDepartments, setLoadingDepartments] = React.useState(false);
   const [requestTypes, setRequestTypes] = React.useState<string[]>([]);
   const [loadingRequestTypes, setLoadingRequestTypes] = React.useState(false);
@@ -53,7 +53,6 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
   console.log("ELNForm props:", props);
 
   React.useEffect(() => {
-    // Fetch department master list
     const fetchDepartments = async () => {
       setLoadingDepartments(true);
       try {
@@ -73,7 +72,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           .expand("ELN_x0020_Spoc", "RDIT_x0020_Spoc")
 
           .get();
-        setDepartmentData(items); // Store full objects
+        setDepartmentData(items); 
         console.log("Fetched departments:", items);
 
         setDepartments(items.map((item: any) => item.Title));
@@ -83,7 +82,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         setLoadingDepartments(false);
       }
     };
-    // Fetch request types
+    
     const fetchRequestTypes = async () => {
       setLoadingRequestTypes(true);
       try {
@@ -137,7 +136,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           ELNAdminComments: initialValues.ELNAdminComments || "",
         });
 
-        // Check ELN Admin group
+        //--- Check use is in ELN Admin group --//
         if (props.userloginDetails?.email) {
           try {
             const currentUser = await sp.web.currentUser.get();
@@ -153,7 +152,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           setIsELNAdmin(false);
         }
 
-        // Fetch supporting documents from elnDocLibrary
+        //--- Fetch supporting documents from elnDocLibrary ---//
         if (initialValues.ID) {
           try {
             const files = await sp.web.lists
@@ -238,6 +237,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         NeedMoreInfo: "No",
       };
 
+    //----   submit data without RequestNumber and RunWF ----//
       const savedItem = await addSharePointItem(
         props.context.pageContext.web.absoluteUrl,
         operationalList,
@@ -248,7 +248,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         throw new Error("Failed to save main item.");
       }
 
-      // 2. Update RequestNo
+      //--- Update RequestNo ---//
       const itemId = savedItem.ID;
       const currentYear = new Date().getFullYear();
       const requestNo = `ELN-${itemId}-${currentYear}`;
@@ -257,7 +257,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         .items.getById(itemId)
         .update({ RequestNumber: requestNo, RunWF: "Yes" });
 
-      // 3. Handle attachment upload (if any)
+      //-- attachment upload (if any) ----//
       const attachmentField = values.SupportingDocuments;
       if (Array.isArray(attachmentField) && attachmentField.length > 0) {
         for (const fileObj of attachmentField) {
@@ -266,7 +266,6 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
             const updatedMetadata = {
               Title: `Supporting Document for ${itemId}`,
               ELNRequestID: String(itemId),
-              // Add more metadata fields as needed
             };
             const filterQuery = "";
             const selectedValues = "Title,FileRef";
@@ -293,7 +292,6 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
 
   const handleUpdate = async () => {
     try {
-      // Only proceed if Status is 'Pending with Group Leader' and in Editable mode
       if (
         mode === "Editable" &&
         initialValues?.Status === "Pending with Group Leader"
@@ -324,7 +322,8 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         const itemId = initialValues.ID;
         const adminComments = form.getFieldValue("ELNAdminComments");
         const adminAction = form.getFieldValue("ChangesRequstDoneOrNot");
-        // Upload admin supporting documents if present
+
+        //---- Upload admin supporting documents if present ---//
         const adminFiles = form.getFieldValue("AdminSupportingDocuments");
         if (Array.isArray(adminFiles) && adminFiles.length > 0) {
           for (const fileObj of adminFiles) {
@@ -371,7 +370,6 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
     }
   };
 
-  // Handler for Department change
   const handleDepartmentChange = (deptTitle: string) => {
     const dept = departmentData.find((d: any) => d.Title === deptTitle);
     if (dept && Array.isArray(dept.ELN_x0020_Spoc)) {
@@ -593,11 +591,11 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
             multiple
             fileList={supportingFileList}
             showUploadList={{
-              showRemoveIcon: false, // Hide remove in editable mode
+              showRemoveIcon: false, 
               showPreviewIcon: true,
               showDownloadIcon: true,
             }}
-            beforeUpload={() => false} // Prevent upload in Editable mode
+            beforeUpload={() => false}
             disabled={mode === "Editable"}
             onPreview={(file) => {
               window.open(file.url || file.thumbUrl, "_blank");
@@ -622,8 +620,6 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           />
         </Form.Item>
       </div>
-
-      {/* Change Request Approval Section - Only show if GroupLeaderEmail matches user email or ELN Admin for ELN Admin status */}
       
       {mode === "Editable" &&
         (
@@ -686,7 +682,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
                 </Radio>
               </Radio.Group>
             </Form.Item>
-            {/* Show Rejection Comments if Reject is selected, using dependencies for reactivity */}
+
             <Form.Item
               noStyle
               shouldUpdate={(prev, curr) =>
@@ -826,11 +822,11 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
                 multiple
                 fileList={adminSupportingFileList}
                 showUploadList={{
-                  showRemoveIcon: false, // Hide remove in editable mode
+                  showRemoveIcon: false, 
                   showPreviewIcon: true,
                   showDownloadIcon: true,
                 }}
-                beforeUpload={() => false} // Prevent upload in Editable mode
+                beforeUpload={() => false}
                 disabled={
                   mode === "Editable"
                     ? !(
@@ -900,5 +896,5 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
     </Form>
   );
 };
-
+//oidfh4o
 export default ELNForm;
