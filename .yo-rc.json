@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "ELNSystem",
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "ELNSystem",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.17.1",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "eln-system",
+    "libraryId": "38d2a81f-b232-4463-a20c-1e9a48b475cf",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionShortDescription": "ELNSystem description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  }
+}
