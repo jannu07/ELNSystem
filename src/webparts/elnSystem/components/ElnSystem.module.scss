@@ -42,8 +42,10 @@
   }
 
   .primaryButton {
+    background-color: #0b72da;
+    color: #e6d11f;
+    cursor: pointer;
 
-    
     &:hover {
       background-color: #0b72da;
       color: #e6d11f;
@@ -97,13 +99,13 @@
   }
 }
 
-.heading{
-    color: #0b72da;
+.heading {
+  color: #0b72da;
 }
-.cancelBtn{
-    background-color: #ff4d4f;
-    border-color:#fff;
-    color: #fff;
+.cancelBtn {
+  background-color: #ff4d4f;
+  border-color: #fff;
+  color: #fff;
 }
 // .cancel :hover{
 //     background-color: #f2db10;

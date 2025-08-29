@@ -23,8 +23,8 @@ interface ELNFormProps {
     email?: string;
     department?: string;
   };
-  form?: any; 
-  context: any; 
+  form?: any;
+  context: any;
 }
 
 const { Option } = Select;
@@ -72,7 +72,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           .expand("ELN_x0020_Spoc", "RDIT_x0020_Spoc")
 
           .get();
-        setDepartmentData(items); 
+        setDepartmentData(items);
         console.log("Fetched departments:", items);
 
         setDepartments(items.map((item: any) => item.Title));
@@ -82,7 +82,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         setLoadingDepartments(false);
       }
     };
-    
+
     const fetchRequestTypes = async () => {
       setLoadingRequestTypes(true);
       try {
@@ -237,7 +237,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         NeedMoreInfo: "No",
       };
 
-    //----   submit data without RequestNumber and RunWF ----//
+      //----   submit data without RequestNumber and RunWF ----//
       const savedItem = await addSharePointItem(
         props.context.pageContext.web.absoluteUrl,
         operationalList,
@@ -422,7 +422,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         <Form.Item
           label="Requester Email"
           name="RequesterEmail"
-          rules={[{ required: true, message: "Please enter requester email" }]}
+          // rules={[{ required: true, message: "Please enter requester email" }]}
           style={{ flex: 1 }}
         >
           <Input
@@ -490,7 +490,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
         <Form.Item
           label="RDIT SPOC's"
           name="RDITSPOCs"
-          rules={[{ required: true, message: "Please enter RDIT SPOC's" }]}
+          // rules={[{ required: true, message: "Please enter RDIT SPOC's" }]}
           style={{ flex: 1 }}
         >
           <Input placeholder="RDIT SPOC's" disabled />
@@ -506,6 +506,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           <Input placeholder="RDIT SPOC's" disabled />
         </Form.Item>
       </div>
+
       <div style={{ display: "flex", gap: 16 }}>
         <Form.Item
           label="Ext No."
@@ -525,7 +526,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           rules={[
             { required: true, message: "Please enter ELN Reference No." },
           ]}
-          style={{ flex: 1 }}
+          style={{ flex: 2 }}
         >
           <Input
             placeholder="ELN Reference No."
@@ -591,7 +592,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
             multiple
             fileList={supportingFileList}
             showUploadList={{
-              showRemoveIcon: false, 
+              showRemoveIcon: false,
               showPreviewIcon: true,
               showDownloadIcon: true,
             }}
@@ -605,13 +606,15 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
             {mode !== "Editable" && <Button>Select Files</Button>}
           </Upload>
         </Form.Item>
+      </div>
+      <div style={{ display: "flex", gap: 16 }}>
         <Form.Item
           label="Change Request"
           name="ChangeRequest"
           rules={[
             { required: true, message: "Please enter change request details" },
           ]}
-          style={{ flex: 1 }}
+          style={{ flex: 0.5, minWidth: 300 }}
         >
           <Input.TextArea
             placeholder="Change Request"
@@ -620,109 +623,109 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
           />
         </Form.Item>
       </div>
-      
-      {mode === "Editable" &&
-        (
-            (initialValues?.Status === "Pending with Group Leader" &&
-        initialValues?.GroupLeaderEmail?.toLowerCase() === props.userloginDetails?.email?.toLowerCase()) ||
-        initialValues?.Status === "Pending with ELN Administrator" ||
-        initialValues?.Status === "Rejected by Group Leader" ||
-        initialValues?.Status === "Rejected by ELN Admin" ||
-        initialValues?.Status === "Completed") && (
-        <div
-          style={{
-            marginBottom: 24,
-            border: "1px solid #e8e8e8",
-            padding: 10,
-            borderRadius: 4,
-          }}
-        >
-          <h3 className={styles.heading}>
-            Change Request Approval (By Group Leader)
-          </h3>
-          <div style={{ display: "flex", gap: 30 }}>
-            {/* <div style={{ display: "flex", gap:4}}> */}
-            <Form.Item
-              label="Change Request Approval"
-              name="ChangeRequestApproval"
-              rules={[
-                {
-                  required: true,
-                  message: "Please select approval status",
-                },
-              ]}
-              //   style={{ flex: 3 }}
-            >
-              <Radio.Group>
-                <Radio
-                  value="Approve"
-                  disabled={
-                    !(
-                      mode === "Editable" &&
-                      initialValues?.Status === "Pending with Group Leader" &&
-                      initialValues?.GroupLeaderEmail?.toLowerCase() ===
-                        props.userloginDetails?.email?.toLowerCase()
-                    )
-                  }
-                >
-                  Approve
-                </Radio>
-                <Radio
-                  value="Reject"
-                  disabled={
-                    !(
-                      mode === "Editable" &&
-                      initialValues?.Status === "Pending with Group Leader" &&
-                      initialValues?.GroupLeaderEmail?.toLowerCase() ===
-                        props.userloginDetails?.email?.toLowerCase()
-                    )
-                  }
-                >
-                  Reject
-                </Radio>
-              </Radio.Group>
-            </Form.Item>
 
-            <Form.Item
-              noStyle
-              shouldUpdate={(prev, curr) =>
-                prev.ChangeRequestApproval !== curr.ChangeRequestApproval
-              }
-            >
-              {({ getFieldValue }) =>
-                getFieldValue("ChangeRequestApproval") === "Reject" && (
-                  <Form.Item
-                    label="Rejection Comments"
-                    name="RejectionComments"
-                    rules={[
-                      {
-                        required: true,
-                        message: "Please enter rejection comments",
-                      },
-                    ]}
-                    // style={{ flex: 1 }}
+      {mode === "Editable" &&
+        ((initialValues?.Status === "Pending with Group Leader" &&
+          initialValues?.GroupLeaderEmail?.toLowerCase() ===
+            props.userloginDetails?.email?.toLowerCase()) ||
+          initialValues?.Status === "Pending with ELN Administrator" ||
+          initialValues?.Status === "Rejected by Group Leader" ||
+          initialValues?.Status === "Rejected by ELN Admin" ||
+          initialValues?.Status === "Completed") && (
+          <div
+            style={{
+              marginBottom: 24,
+              border: "1px solid #e8e8e8",
+              padding: 10,
+              borderRadius: 4,
+            }}
+          >
+            <h3 className={styles.heading}>
+              Change Request Approval (By Group Leader)
+            </h3>
+            <div style={{ display: "flex", gap: 30 }}>
+              {/* <div style={{ display: "flex", gap:4}}> */}
+              <Form.Item
+                label="Change Request Approval"
+                name="ChangeRequestApproval"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please select approval status",
+                  },
+                ]}
+                //   style={{ flex: 3 }}
+              >
+                <Radio.Group>
+                  <Radio
+                    value="Approve"
+                    disabled={
+                      !(
+                        mode === "Editable" &&
+                        initialValues?.Status === "Pending with Group Leader" &&
+                        initialValues?.GroupLeaderEmail?.toLowerCase() ===
+                          props.userloginDetails?.email?.toLowerCase()
+                      )
+                    }
                   >
-                    <Input.TextArea
-                      placeholder="Enter rejection comments"
-                      rows={3}
-                      disabled={
-                        !(
-                          mode === "Editable" &&
-                          initialValues?.Status ===
-                            "Pending with Group Leader" &&
-                          initialValues?.GroupLeaderEmail?.toLowerCase() ===
-                            props.userloginDetails?.email?.toLowerCase()
-                        )
-                      }
-                    />
-                  </Form.Item>
-                )
-              }
-            </Form.Item>
-            {/* </div> */}
+                    Approve
+                  </Radio>
+                  <Radio
+                    value="Reject"
+                    disabled={
+                      !(
+                        mode === "Editable" &&
+                        initialValues?.Status === "Pending with Group Leader" &&
+                        initialValues?.GroupLeaderEmail?.toLowerCase() ===
+                          props.userloginDetails?.email?.toLowerCase()
+                      )
+                    }
+                  >
+                    Reject
+                  </Radio>
+                </Radio.Group>
+              </Form.Item>
+
+              <Form.Item
+                noStyle
+                shouldUpdate={(prev, curr) =>
+                  prev.ChangeRequestApproval !== curr.ChangeRequestApproval
+                }
+              >
+                {({ getFieldValue }) =>
+                  getFieldValue("ChangeRequestApproval") === "Reject" && (
+                    <Form.Item
+                      label="Rejection Comments"
+                      name="RejectionComments"
+                      rules={[
+                        {
+                          required: true,
+                          message: "Please enter rejection comments",
+                        },
+                      ]}
+                      // style={{ flex: 1 }}
+                    >
+                      <Input.TextArea
+                        placeholder="Enter rejection comments"
+                        rows={3}
+                        disabled={
+                          !(
+                            mode === "Editable" &&
+                            initialValues?.Status ===
+                              "Pending with Group Leader" &&
+                            initialValues?.GroupLeaderEmail?.toLowerCase() ===
+                              props.userloginDetails?.email?.toLowerCase()
+                          )
+                        }
+                      />
+                    </Form.Item>
+                  )
+                }
+              </Form.Item>
+              {/* </div> */}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* ELN Admin Change Request Section */}
       {((mode === "Editable" &&
@@ -814,7 +817,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
               getValueFromEvent={(e) =>
                 Array.isArray(e) ? e : e && e.fileList
               }
-            //   style={{ flex: 1 }}
+              //   style={{ flex: 1 }}
             >
               <Upload
                 name="file"
@@ -822,7 +825,7 @@ const ELNForm: React.FC<ELNFormProps> = (props) => {
                 multiple
                 fileList={adminSupportingFileList}
                 showUploadList={{
-                  showRemoveIcon: false, 
+                  showRemoveIcon: false,
                   showPreviewIcon: true,
                   showDownloadIcon: true,
                 }}
