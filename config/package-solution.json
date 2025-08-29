@@ -3,7 +3,7 @@
   "solution": {
     "name": "eln-system-client-side-solution",
     "id": "38d2a81f-b232-4463-a20c-1e9a48b475cf",
-    "version": "1.0.0.0",
+    "version": "1.0.0.1",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
@@ -30,7 +30,7 @@
         "title": "eln-system Feature",
         "description": "The feature that activates elements of the eln-system solution.",
         "id": "761386d1-6d71-4951-acb4-9e56db903891",
-        "version": "1.0.0.0"
+        "version": "1.0.0.1"
       }
     ]
   },
